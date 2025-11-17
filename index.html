@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Welcome, Arishta 🎉</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --bg: #0f1226;
+      --card: #171a35;
+      --accent: #7c5cff;
+      --accent-2: #ff7cc8;
+      --text: #e9ecff;
+      --muted: #aab0d6;
+      --good: #47e28a;
+      --bad: #ff5f73;
+      --avg: #ffd166;
+      --glow: 0 0 20px rgba(124,92,255,.5);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:radial-gradient(1200px 600px at 10% 10%, #181b37 0%, #0f1226 50%, #0b0e1f 100%); color:var(--text); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif}
+    a{color:var(--accent)}
+    .container{max-width:980px;margin:0 auto;padding:24px}
+    header{
+      padding:18px 24px; margin:0 0 12px 0;
+      display:flex; align-items:center; justify-content:space-between
+    }
+    .brand{
+      font-weight:800; letter-spacing:.6px; font-size:20px;
+      background:linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      text-shadow: var(--glow);
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:16px; padding:20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+      backdrop-filter: blur(6px);
+    }
+    .hero{
+      display:grid; grid-template-columns: 1.2fr .8fr; gap:18px; align-items:center;
+      padding:12px; margin-top:8px;
+    }
+    .hero img{
+      width:100%; height:auto; border-radius:16px; border:1px solid rgba(255,255,255,.1);
+      box-shadow: 0 20px 50px rgba(0,0,0,.5);
+      transform: translateZ(0);
+    }
+    .hero h1{margin:0 0 8px 0; font-size:28px}
+    .muted{color:var(--muted)}
+    .btn{
+      display:inline-flex; align-items:center; gap:8px;
+      background:linear-gradient(90deg, var(--accent), #6b8bff);
+      color:white; border:none; padding:12px 16px; border-radius:12px; cursor:pointer;
+      font-weight:700; box-shadow: var(--glow); transition: transform .12s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .btn:hover{transform: translateY(-1px); filter:brightness(1.06)}
+    .btn.secondary{
+      background:transparent; border:1px solid rgba(255,255,255,.14); color:var(--text); box-shadow:none
+    }
+    .btn.ghost{
+      background:transparent; color:var(--accent); border:none; text-decoration: underline; padding:8px;
+    }
+    .flex{display:flex; gap:10px; flex-wrap:wrap}
+    .quiz-card{margin-top:18px}
+    .question{
+      font-size:18px; margin-bottom:10px; font-weight:700
+    }
+    .answers{display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:8px}
+    .answer{
+      background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08);
+      padding:12px; border-radius:12px; cursor:pointer; transition: transform .12s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .answer:hover{transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.35)}
+    .answer.correct{border-color: rgba(71,226,138,.9); box-shadow: 0 0 0 3px rgba(71,226,138,.25)}
+    .answer.wrong{border-color: rgba(255,95,115,.9); box-shadow: 0 0 0 3px rgba(255,95,115,.25)}
+    .progress{
+      height:8px; border-radius:8px; background:rgba(255,255,255,.08); overflow:hidden; margin:12px 0 4px 0
+    }
+    .progress .bar{height:100%; width:0%; background:linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .3s ease}
+    .status{font-size:14px; color:var(--muted)}
+    .result{
+      margin-top:14px; padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(180deg, rgba(71,226,138,.12), rgba(71,226,138,.06));
+    }
+    .result.fail{
+      background:linear-gradient(180deg, rgba(255,95,115,.12), rgba(255,95,115,.06));
+    }
+    .final-actions{margin-top:16px}
+
+    /* Modals */
+    .modal-backdrop{
+      position:fixed; inset:0; background:radial-gradient(800px 400px at 20% 10%, rgba(124,92,255,.15), rgba(0,0,0,.75));
+      display:none; align-items:center; justify-content:center; z-index:50;
+      animation: fadeIn .2s ease forwards;
+    }
+    .modal{
+      width:min(520px, 92vw); background:var(--card); border:1px solid rgba(255,255,255,.12); border-radius:16px; padding:18px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+      transform: translateY(12px) scale(.98); opacity:.0; animation: popUp .25s ease forwards;
+    }
+    .modal h3{margin:0 0 6px 0}
+    .modal p{margin:8px 0 12px 0}
+    .modal input, .modal textarea{
+      width:100%; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06); color:var(--text); outline:none;
+    }
+    .modal .note{
+      font-size:13px; color:var(--muted)
+    }
+    .sticker{
+      display:inline-block; padding:8px 12px; border-radius:999px; font-weight:800; font-size:13px;
+      background:linear-gradient(90deg, #ff7cc8, #ffd166); color:#2b2b2b; box-shadow: 0 6px 18px rgba(0,0,0,.35)
+    }
+    @keyframes popUp{
+      to{transform: translateY(0) scale(1); opacity:1}
+    }
+    @keyframes fadeIn{
+      from{opacity:.0} to{opacity:1}
+    }
+
+    /* Small helpers */
+    .pulse{
+      animation: pulse 1.4s ease infinite;
+    }
+    @keyframes pulse{
+      0%{box-shadow: 0 0 0 0 rgba(124,92,255,.6)}
+      70%{box-shadow: 0 0 0 18px rgba(124,92,255,.0)}
+      100%{box-shadow: 0 0 0 0 rgba(124,92,255,.0)}
+    }
+    .shake{
+      animation: shake .25s ease
+    }
+    @keyframes shake{
+      0%{transform: translateX(0)}
+      25%{transform: translateX(-5px)}
+      50%{transform: translateX(5px)}
+      75%{transform: translateX(-4px)}
+      100%{transform: translateX(0)}
+    }
+    .hidden{display:none !important}
+    footer{margin:24px 0; color:var(--muted); font-size:13px}
+  </style>
+  <!-- NOTE: we intentionally do NOT include a static <script src="https://cdn.emailjs.com/..."> here.
+       Instead we load the SDK dynamically below to avoid race conditions and blocked loads. -->
+</head>
+<body>
+  <header>
+    <div class="brand">Sanyam × Arishta</div>
+    <div class="flex">
+      <button class="btn secondary" id="reopenFlow">Restart intro</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero card">
+      <div>
+        <h1>Hey, Arishta ✨</h1>
+        <p class="muted">A little corner made just for you. Tap through the intro, share your snap, tell us how your day felt, and then take a fun quiz. There’s a playful reward waiting.</p>
+        <div class="flex">
+          <button class="btn pulse" id="startFlow">Start experience</button>
+          <button class="btn secondary" id="scrollToQuiz">Take a quiz</button>
+        </div>
+      </div>
+      <img src="aimage.jpg" alt="Portrait placeholder of Arishta" />
+    </section>
+
+    <section class="card" style="margin-top:16px;">
+      <h2 style="margin:0 0 8px 0;">About this page</h2>
+      <p class="muted">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Edit this text to add your own notes, memories, or messages for Arishta. Keep it playful and kind.</p>
+    </section>
+
+    <section class="quiz-card card" id="quizSection">
+      <div class="flex" style="justify-content:space-between; align-items:center;">
+        <h2 style="margin:0;">Take a quiz</h2>
+        <span class="sticker">Earn a special privilege 🎁</span>
+      </div>
+      <p class="muted">5 questions. 1 mark each. Score at least 4 to unlock something sweet.</p>
+
+      <div class="progress"><div class="bar" id="progressBar"></div></div>
+      <div class="status" id="quizStatus">Question 1 of 5</div>
+
+      <div id="questionBox">
+        <!-- Populated by JS -->
+      </div>
+
+      <div id="resultBox" class="result hidden"></div>
+
+      <div class="final-actions hidden" id="finalActions">
+        <button class="btn" id="rewardThanks">Thank you for this special reward</button>
+        <button class="btn secondary" id="againBtn">Try again</button>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:16px;">
+      <h2 style="margin:0 0 8px 0;">Message for Sanyam</h2>
+      <p class="muted">How has your experience been with Sanyam so far? We’ll store your words together with your Snapchat ID.</p>
+      <div class="flex" style="margin-top:8px;">
+        <textarea id="experienceInput" rows="4" placeholder="Write your message here..."></textarea>
+      </div>
+      <div class="flex" style="margin-top:8px;">
+        <button class="btn" id="saveExperience">Send message</button>
+      </div>
+      <p id="experienceAck" class="muted" style="margin-top:8px;"></p>
+    </section>
+
+    <footer>
+      Built with care. Sounds and effects included. Restart the intro anytime from the top.
+    </footer>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <!-- Welcome -->
+    <div class="modal" id="modalWelcome">
+      <h3>Welcome, Arishta! 🎉</h3>
+      <p>We’re happy you’re here. Ready to have a little fun?</p>
+      <div class="flex">
+        <button class="btn" id="welcomeThanks">Thank you</button>
+      </div>
+    </div>
+
+    <!-- Snapchat -->
+    <div class="modal hidden" id="modalSnap">
+      <h3>Please share your Snapchat 👻</h3>
+      <p>So that your friend Sanyam can add you there.</p>
+      <input id="snapInput" placeholder="Your Snapchat ID" />
+      <p class="note">We’ll keep this safe and use it only for this page.</p>
+      <div class="flex" style="margin-top:10px;">
+        <button class="btn" id="snapContinue">Continue</button>
+        <button class="btn ghost" id="snapSkip">Skip</button>
+      </div>
+      <p id="snapNudge" class="hidden"><span class="sticker">😭 Please don’t skip—Sanyam really wants to add you!</span></p>
+    </div>
+
+    <!-- Day feeling -->
+    <div class="modal hidden" id="modalDay">
+      <h3>Before we get started…</h3>
+      <p>How was your day today, Arishta?</p>
+      <div class="flex">
+        <button class="btn" data-mood="good" style="background:linear-gradient(90deg, var(--good), #7cffb2)">Good</button>
+        <button class="btn" data-mood="average" style="background:linear-gradient(90deg, var(--avg), #ffe08a)">Average</button>
+        <button class="btn" data-mood="bad" style="background:linear-gradient(90deg, var(--bad), #ff808f)">Bad</button>
+      </div>
+      <p id="moodMsg" class="muted" style="margin-top:8px;"></p>
+      <div class="flex" style="margin-top:8px;">
+        <button class="btn" id="dayContinue">Let’s go</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /***** EMAILJS CREDENTIALS (already inserted) *****/
+    const EMAILJS_USER_ID = 'vOZWFWu1Xf8-Ja_iu';
+    const EMAILJS_SERVICE_ID = 'service_9cwh81f';
+    const EMAILJS_TEMPLATE_ID = 'template_2q9fib4';
+
+    // Dynamic loader & safe sendEmail helper
+    let emailjsReadyPromise = null;
+    function loadEmailJSSDK(){
+      if(emailjsReadyPromise) return emailjsReadyPromise;
+      emailjsReadyPromise = new Promise((resolve, reject) => {
+        if(window.emailjs){
+          try{ if(EMAILJS_USER_ID) emailjs.init(EMAILJS_USER_ID); }catch(e){ /* ignore */ }
+          console.log('EmailJS already present.');
+          resolve(window.emailjs);
+          return;
+        }
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js';
+        s.async = true;
+        s.onload = () => {
+          try{
+            if(window.emailjs && EMAILJS_USER_ID){
+              emailjs.init(EMAILJS_USER_ID);
+            }
+            console.log('EmailJS SDK loaded and initialized.');
+            resolve(window.emailjs || true);
+          }catch(err){
+            console.warn('EmailJS loaded but init failed:', err);
+            resolve(window.emailjs || true);
+          }
+        };
+        s.onerror = (err) => {
+          console.warn('Failed to load EmailJS SDK', err);
+          reject(new Error('EmailJS SDK load failed'));
+        };
+        document.head.appendChild(s);
+        setTimeout(() => {
+          if(!window.emailjs){
+            console.warn('EmailJS SDK not available after timeout.');
+            resolve(null);
+          }
+        }, 7000);
+      });
+      return emailjsReadyPromise;
+    }
+    // start loading asap
+    loadEmailJSSDK().catch(e => console.warn('EmailJS loader catch:', e));
+
+    async function sendEmail(payload){
+      try{
+        await loadEmailJSSDK();
+      }catch(e){
+        console.warn('EmailJS SDK failed to load:', e);
+      }
+      if(!window.emailjs){
+        console.warn('EmailJS SDK not loaded; payload:', payload);
+        return { ok:false, error:'EmailJS missing' };
+      }
+      try{
+        const res = await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, payload);
+        console.log('EmailJS sent', res);
+        return { ok:true, res };
+      }catch(err){
+        console.error('EmailJS error', err);
+        return { ok:false, error:err };
+      }
+    }
+
+    // ---------- small sound utility ----------
+    const Sound = (() => {
+      let ctx;
+      function ensure(){ ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); }
+      function beep(freq=660, time=0.08, type='sine', vol=0.06){
+        ensure();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = type; o.frequency.value = freq;
+        g.gain.value = vol;
+        o.connect(g); g.connect(ctx.destination);
+        o.start();
+        setTimeout(()=>o.stop(), time*1000);
+      }
+      return {
+        correct(){ beep(880, .10, 'triangle', .08); beep(1320, .12, 'sine', .06); },
+        wrong(){ beep(220, .14, 'sawtooth', .06); },
+        pop(){ beep(660, .06, 'sine', .05); },
+      }
+    })();
+
+    // ---------- Local store ----------
+    const Store = {
+      key: 'arishta_data_v1',
+      get(){
+        try { return JSON.parse(localStorage.getItem(this.key)) || {}; }
+        catch(e){ return {}; }
+      },
+      set(data){
+        localStorage.setItem(this.key, JSON.stringify(data));
+      },
+      merge(patch){
+        const cur = this.get();
+        const next = {...cur, ...patch};
+        this.set(next);
+      }
+    };
+
+    // ---------- Modals & flow ----------
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalWelcome = document.getElementById('modalWelcome');
+    const modalSnap = document.getElementById('modalSnap');
+    const modalDay = document.getElementById('modalDay');
+    const snapInput = document.getElementById('snapInput');
+    const snapNudge = document.getElementById('snapNudge');
+
+    function openModal(which){
+      modalBackdrop.style.display = 'flex';
+      [modalWelcome, modalSnap, modalDay].forEach(m => m.classList.add('hidden'));
+      which.classList.remove('hidden');
+      Sound.pop();
+    }
+    function closeModals(){
+      modalBackdrop.style.display = 'none';
+    }
+
+    document.getElementById('startFlow').addEventListener('click', () => openModal(modalWelcome));
+    document.getElementById('reopenFlow').addEventListener('click', () => openModal(modalWelcome));
+    document.getElementById('welcomeThanks').addEventListener('click', () => {
+      openModal(modalSnap);
+    });
+
+    // When Snapchat is submitted: store locally AND send email
+    document.getElementById('snapContinue').addEventListener('click', async () => {
+      const id = snapInput.value.trim();
+      if(!id){
+        snapInput.classList.add('shake');
+        snapNudge.classList.remove('hidden');
+        setTimeout(()=> snapInput.classList.remove('shake'), 300);
+        Sound.wrong();
+        return;
+      }
+
+      // save locally
+      Store.merge({ snapchat: id });
+
+      // send via EmailJS
+      const payload = {
+        event: 'snapchat_submitted',
+        snapchat: id,
+        message: '',
+        mood: Store.get().mood || '',
+        quizScore: Store.get().quizScore || '',
+        quizPassed: Store.get().quizPassed ? 'yes' : 'no',
+        quizAnswers: Store.get().quizAnswers ? JSON.stringify(Store.get().quizAnswers) : '',
+        timestamp: new Date().toISOString(),
+        page_url: window.location.href,
+        user_agent: navigator.userAgent
+      };
+
+      // attempt to send email
+      sendEmail(payload).then(r => {
+        if(!r.ok) console.warn('Failed to send snapchat email', r.error);
+      }).catch(e => console.warn('snap email error', e));
+
+      snapNudge.classList.add('hidden');
+      openModal(modalDay);
+    });
+
+    document.getElementById('snapSkip').addEventListener('click', () => {
+      snapNudge.classList.remove('hidden');
+      snapInput.classList.add('shake');
+      Sound.wrong();
+      setTimeout(()=> snapInput.classList.remove('shake'), 300);
+    });
+
+    // day mood selection
+    let selectedMood = null;
+    [...modalDay.querySelectorAll('[data-mood]')].forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedMood = btn.getAttribute('data-mood');
+        const moodMsg = document.getElementById('moodMsg');
+        if(selectedMood === 'good'){
+          moodMsg.textContent = "Love that 🌞 Keep that energy going!";
+        } else if(selectedMood === 'average'){
+          moodMsg.textContent = "Steady days count too—thanks for showing up 💪";
+        } else {
+          moodMsg.textContent = "Sorry to hear that. Hope tomorrow treats you better 💜";
+        }
+        Store.merge({ mood: selectedMood, moodMsg: moodMsg.textContent });
+        Sound.pop();
+      });
+    });
+
+    document.getElementById('dayContinue').addEventListener('click', () => {
+      closeModals();
+      document.getElementById('quizSection').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // ---------- Quiz ----------
+    const questions = [
+      { q: "Where is Arishta from?", options: ["Assam","Meghalaya","Nagaland","Manipur"], correct: 0 },
+      { q: "Where did Arishta fall down from?", options: ["Ground","Stairs","Table","Chair"], correct: 1, after: "😂" },
+      { q: "Where is Arishta currently living?", options: ["Delhi","Gurgaon","Noida","Bangalore"], correct: 0 },
+      { q: "What will Arishta make for Sanyam next month?", options: ["Tea","Coffee","Sandwich","Burger"], correct: 0 },
+      { q: "What is Arishta’s height?", options: ["5","5'1","5'2","5'3"], correct: 3 },
+    ];
+    let state = { i:0, score:0, answers:[] };
+
+    const progressBar = document.getElementById('progressBar');
+    const quizStatus = document.getElementById('quizStatus');
+    const questionBox = document.getElementById('questionBox');
+    const resultBox = document.getElementById('resultBox');
+    const finalActions = document.getElementById('finalActions');
+    const rewardThanks = document.getElementById('rewardThanks');
+    const againBtn = document.getElementById('againBtn');
+
+    function renderQuestion(){
+      const total = questions.length;
+      const cur = questions[state.i];
+      quizStatus.textContent = `Question ${state.i+1} of ${total}`;
+      progressBar.style.width = `${(state.i/total)*100}%`;
+
+      questionBox.innerHTML = `
+        <div class="question">${cur.q}</div>
+        <div class="answers">
+          ${cur.options.map((opt, idx)=> `
+            <div class="answer" data-idx="${idx}">${opt}</div>
+          `).join('')}
+        </div>
+      `;
+
+      [...questionBox.querySelectorAll('.answer')].forEach(el => {
+        el.addEventListener('click', () => handleAnswer(parseInt(el.getAttribute('data-idx'),10), el));
+      });
+    }
+
+    function flash(el, type){
+      el.classList.add(type);
+      setTimeout(()=> el.classList.remove(type), 600);
+    }
+
+    function handleAnswer(choice, el){
+      const cur = questions[state.i];
+      const isCorrect = choice === cur.correct;
+
+      if(isCorrect){
+        state.score++;
+        el.classList.add('correct');
+        Sound.correct();
+        flash(el, 'pulse');
+      } else {
+        el.classList.add('wrong');
+        Sound.wrong();
+        flash(el, 'shake');
+      }
+
+      // Disable other clicks
+      [...questionBox.querySelectorAll('.answer')].forEach(a => a.style.pointerEvents = 'none');
+
+      // Small delay then next
+      setTimeout(()=> {
+        state.answers.push({ i: state.i, choice, correct: isCorrect });
+        state.i++;
+
+        if(cur.after){
+          const msg = document.createElement('p');
+          msg.className = 'muted';
+          msg.textContent = cur.after;
+          questionBox.appendChild(msg);
+        }
+
+        if(state.i < questions.length){
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      }, 600);
+    }
+
+    function showResult(){
+      progressBar.style.width = `100%`;
+      const pass = state.score >= 4;
+      resultBox.classList.remove('hidden');
+      resultBox.classList.toggle('fail', !pass);
+
+      if(pass){
+        resultBox.innerHTML = `
+          <strong>Congratulations 🎉</strong><br/>
+          You have passed the exam (Score: ${state.score}/5).<br/>
+          Your reward: You will have the privilege to make tea for Sanyam in the near future ☕💜
+        `;
+        finalActions.classList.remove('hidden');
+        Store.merge({ quizScore: state.score, quizPassed: true, quizAnswers: state.answers });
+        Sound.correct();
+      } else {
+        resultBox.innerHTML = `
+          <div class="sticker">😿 Oh no! Please try again</div>
+          <p class="muted">You scored ${state.score}/5. Tap “Try again” to restart the quiz.</p>
+        `;
+        finalActions.classList.remove('hidden');
+        Store.merge({ quizScore: state.score, quizPassed: false, quizAnswers: state.answers });
+        Sound.wrong();
+      }
+
+      // Send quiz result by email
+      const storeData = Store.get();
+      const payload = {
+        event: 'quiz_completed',
+        timestamp: new Date().toISOString(),
+        page_url: window.location.href,
+        user_agent: navigator.userAgent,
+        snapchat: storeData.snapchat || '',
+        mood: storeData.mood || '',
+        quizScore: state.score,
+        quizPassed: pass ? 'yes' : 'no',
+        quizAnswers: JSON.stringify(state.answers)
+      };
+      sendEmail(payload).then(r=>{ if(!r.ok) console.warn('Quiz email failed', r.error); });
+
+      questionBox.innerHTML = '';
+      quizStatus.textContent = 'Quiz completed';
+    }
+
+    function resetQuiz(){
+      state = { i:0, score:0, answers:[] };
+      resultBox.classList.add('hidden');
+      finalActions.classList.add('hidden');
+      renderQuestion();
+    }
+
+    rewardThanks.addEventListener('click', () => {
+      const msg = document.createElement('p');
+      msg.className = 'muted';
+      msg.textContent = "Thank you for this special reward 🌟";
+      resultBox.appendChild(msg);
+      Sound.pop();
+      // open feedback area (focus the textarea)
+      document.getElementById('experienceInput').focus();
+    });
+
+    againBtn.addEventListener('click', () => {
+      resetQuiz();
+      Sound.pop();
+    });
+
+    // Initial render
+    renderQuestion();
+
+    // Scroll shortcut
+    document.getElementById('scrollToQuiz').addEventListener('click', () => {
+      document.getElementById('quizSection').scrollIntoView({ behavior:'smooth' });
+    });
+
+    // Experience message submission: store locally and email
+    const experienceInput = document.getElementById('experienceInput');
+    const experienceAck = document.getElementById('experienceAck');
+    document.getElementById('saveExperience').addEventListener('click', async () => {
+      const msg = experienceInput.value.trim();
+      if(!msg){
+        experienceInput.classList.add('shake');
+        Sound.wrong();
+        setTimeout(()=> experienceInput.classList.remove('shake'), 300);
+        return;
+      }
+      const data = Store.get();
+
+      // save locally
+      Store.merge({ messageForSanyam: msg });
+
+      // send via EmailJS
+      const payload = {
+        event: 'message_sent',
+        snapchat: data.snapchat || '',
+        message: msg,
+        mood: data.mood || '',
+        quizScore: data.quizScore || '',
+        timestamp: new Date().toISOString(),
+        page_url: window.location.href,
+        user_agent: navigator.userAgent
+      };
+
+      const r = await sendEmail(payload);
+      if(!r.ok){
+        experienceAck.textContent = "Saved locally — couldn't send email (check console).";
+        console.warn('EmailJS send failed', r.error);
+      } else {
+        experienceAck.textContent = "Thank you! We know Sanyam is a great guy, and your kind words are truly appreciated 💫";
+      }
+
+      Sound.pop();
+      experienceInput.value = "";
+    });
+
+    // convenience: open day modal if snapchat present (optional)
+    window.addEventListener('load', () => {
+      const data = Store.get();
+      if(data.snapchat){
+        // openModal(modalDay);
+      }
+    });
+  </script>
+</body>
+</html>
